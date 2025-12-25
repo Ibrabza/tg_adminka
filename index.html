@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Управление каналами Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="search">
+        <svg class="search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" class="search__input" placeholder="Поиск по названию, телефону, ID..." id="search">
+      </div>
+      <button class="btn btn--primary" id="addChannel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>Добавить канал</span>
+      </button>
+    </header>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead class="table__head">
+          <tr>
+            <th>Название</th>
+            <th>Воронка и этап</th>
+            <th>Данные аккаунта</th>
+            <th>Статус</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody class="table__body" id="channelsList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal__content">
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title">Канал №<span id="channelId">269</span></h2>
+          <p class="modal__status">Статус: <span class="modal__status-text">отсканируйте QR</span></p>
+        </div>
+        <button class="modal__close" id="closeModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="qr-box">
+          <div class="qr-box__code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=tg://login?token=example" alt="QR Code" class="qr-box__img" id="qrImage">
+          </div>
+          <ol class="qr-box__steps">
+            <li><span>1</span>Откройте Telegram</li>
+            <li><span>2</span>Выберите связанные устройства</li>
+            <li><span>3</span>Выберите добавить новое устройство</li>
+            <li><span>4</span>Наведите камеру на QR-код</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
